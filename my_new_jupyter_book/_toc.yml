@@ -1,0 +1,13 @@
+format: jb-article
+root: content/README.md
+sections:
+- file: content/section1_association-rule-analysis.md
+  title: Association Rule Analysis
+- file: content/section2_clustering.md
+  title: Clustering
+- file: content/section3_numeric-prediction.md
+  title: Numeric Prediction
+- file: content/section4_classification.md
+  title: Classification
+- file: content/tidydata.md
+  title: Tidying Data in R 

@@ -1,0 +1,521 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Python Recipes for Machine Learning in Business and Marketing &#8212; Contents</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/README';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="§1: Association Rule Analysis" href="section1_association-rule-analysis.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Contents</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1 current active">
+                <a class="reference internal" href="#">
+                    Python Recipes for Machine Learning in Business and Marketing
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="section1_association-rule-analysis.html">Association Rule Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section2_clustering.html">Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section3_numeric-prediction.html">Numeric Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section4_classification.html">Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tidydata.html">The first step in tidying data is to import it into R. In this example, we</a></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/content/README.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Python Recipes for Machine Learning in Business and Marketing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidy-data-as-a-concept-and-prerequisite">Tidy Data as a Concept and Prerequisite</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simplicity-and-approach-is-key">Simplicity and Approach is Key</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-about-the-intended-audience">A Note About the Intended Audience</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="python-recipes-for-machine-learning-in-business-and-marketing">
+<h1>Python Recipes for Machine Learning in Business and Marketing<a class="headerlink" href="#python-recipes-for-machine-learning-in-business-and-marketing" title="Permalink to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">#</a></h2>
+<p>In today’s business landscape, the importance of data-driven decision-making has become increasingly apparent. As such, machine learning techniques have emerged as valuable tools in the realm of marketing analytics. Machine learning algorithms can help organizations uncover hidden patterns and insights within their data, leading to more effective marketing strategies and increased profitability.</p>
+<p>However, the world of machine learning can seem daunting and complex to those without a technical background. This book aims to provide a practical guide to machine learning for marketing professionals, leveraging Jupyter Notebook and Python to take publicly available data and demonstrate how to apply machine learning techniques in practice.</p>
+<p>The book will cover four essential machine learning techniques for marketing professionals: association rules, clustering analysis, numeric prediction, and classification rules. Each technique will be explained in detail, including its underlying principles, benefits, and potential use cases.</p>
+<p>The book will also provide step-by-step instructions on how to implement each technique in Jupyter Notebook using Python. Readers will have access to fully functional code snippets, enabling them to apply the techniques to their own data and marketing scenarios.</p>
+<p>Overall, this book will provide readers with the knowledge and skills needed to leverage machine learning techniques for marketing analytics. Whether you are a marketer, business owner, or data analyst, this book will provide practical insights and actionable guidance to help you take advantage of the power of machine learning in your marketing strategy.</p>
+</section>
+<section id="tidy-data-as-a-concept-and-prerequisite">
+<h2>Tidy Data as a Concept and Prerequisite<a class="headerlink" href="#tidy-data-as-a-concept-and-prerequisite" title="Permalink to this heading">#</a></h2>
+<p>When it comes to working with data, one of the biggest challenges faced by marketers and data analysts is dealing with data sets that are inconsistently formatted and messy. These data sets can contain missing values, inconsistent column names, and other inconsistencies that can make it difficult to extract meaningful insights using machine learning algorithms.</p>
+<p>To overcome these challenges, it is essential to transform these inconsistently formatted data sets programmatically into a standard, tidy format that can be easily analyzed using machine learning techniques. This process is commonly referred to as data wrangling or data munging.</p>
+<p>The benefits of transforming data into a tidy format are numerous. First and foremost, tidy data makes it easier to visualize and explore the data, enabling analysts to quickly identify patterns and relationships that can inform marketing strategies. Tidy data also enables more effective machine learning modeling by reducing errors and simplifying the data preparation process.</p>
+<p>Tidy data is a concept introduced by statistician Hadley Wickham in his 2014 paper “Tidy Data.” In the paper, Wickham defines tidy data as follows:</p>
+<p>“Tidy datasets are easy to manipulate, model, and visualize, and have a specific structure: each variable is a column, each observation is a row, and each type of observational unit is a table.”</p>
+<p>In other words, a tidy data set has a consistent structure where each variable is represented by a separate column, each observation is a separate row, and each type of data unit is stored in a separate table. This structure makes it easy to filter, sort, and aggregate data, and enables efficient analysis using machine learning algorithms.</p>
+<p>To transform a data set into a tidy format, it may be necessary to perform a number of data wrangling techniques, such as reshaping data, pivoting data, and merging data. These techniques can be performed programmatically using tools such as Python and Jupyter Notebook.</p>
+<p>In summary, transforming data into a tidy format is an essential prerequisite for effective machine learning in marketing analytics. By following the principles of tidy data, marketers and data analysts can more easily extract meaningful insights from their data, and ultimately develop more effective marketing strategies.</p>
+</section>
+<section id="simplicity-and-approach-is-key">
+<h2>Simplicity and Approach is Key<a class="headerlink" href="#simplicity-and-approach-is-key" title="Permalink to this heading">#</a></h2>
+<p>As a student of statistics, programming, and business analytics, I was taught a rigorous methodology for solving business problems using data-driven insights. However, this methodology can seem daunting and complex to those without a technical background. In the chapters that follow, I will explain the statistical methodology in simple terms, using a four-step process that anyone can understand respectively for each technique.</p>
+<p>Step 1: Purpose and Motivation</p>
+<p>The first step in the statistical methodology is to clearly define the problem you are trying to solve and the motivation behind it. For example, you may want to increase sales for a particular product or improve customer satisfaction ratings. It is important to define the problem in specific, measurable terms so that you can track progress and evaluate the effectiveness of any solutions.</p>
+<p>Step 2: Data</p>
+<p>The second step in the statistical methodology is to gather and analyze the relevant data. This may involve collecting data from a variety of sources, such as customer surveys, sales reports, or website analytics. It is important to ensure that the data is accurate, complete, and relevant to the problem at hand.</p>
+<p>Step 3: Procedures</p>
+<p>The third step in the statistical methodology is to apply statistical procedures to the data in order to uncover insights and develop solutions. This may involve techniques such as hypothesis testing, regression analysis, or clustering. It is important to choose the right programming techniques based on the specific problem and the nature of the data.</p>
+<p>Step 4: Interpretation</p>
+<p>The final step in the analytical methodology I espouse is to interpret the results of the analysis and develop actionable insights. This may involve creating visualizations of the data, summarizing key findings, and identifying patterns and relationships in the data. It is important to communicate the results clearly and concisely to stakeholders, and to develop practical solutions that can be implemented in the real world.</p>
+<p>Conclusion</p>
+<p>By following this four-step methodology, anyone can use these techniques to solve business problems and drive meaningful results. By clearly defining the problem, gathering relevant data, applying statistical procedures, and interpreting the results, you can develop actionable insights that lead to more effective business strategies.</p>
+<section id="a-note-about-the-intended-audience">
+<h3>A Note About the Intended Audience<a class="headerlink" href="#a-note-about-the-intended-audience" title="Permalink to this heading">#</a></h3>
+<p>This book is intended for those who have a basic knowledge of Python and Jupyter notebook, and perhaps some knowledge of statistics but are unsure how to apply these concepts to business and marketing. If you are looking for recipes to adapt to your specific business needs or are simply curious about how these techniques can be used, then this book is for you.</p>
+<p>It’s important to note that this book will not provide lengthy descriptions of each library or the math involved in the techniques. Instead, it is designed to be a set of practical examples and methodologies to guide you through the application of these concepts in a business context. For the hardcore nerds out there, one can find many rabbit holes to fall into with respect to the data science, individual python libraries, and statistics behind the following recipes. The aim is to let Python, as well as the various libraries we will employ, do most of the heavy lifting. However, I include notes throughout key steps as a guide to each section.</p>
+<p>Whether you’re a business owner, marketing manager, or analyst, this book will provide you with the necessary tools to enhance your data-driven decision-making skills. Additionally, if you are someone who is interested in data science and wants to see how these techniques can be applied in a business setting, this book will be a valuable resource for you.</p>
+</section>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="section1_association-rule-analysis.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">§1: Association Rule Analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidy-data-as-a-concept-and-prerequisite">Tidy Data as a Concept and Prerequisite</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simplicity-and-approach-is-key">Simplicity and Approach is Key</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-note-about-the-intended-audience">A Note About the Intended Audience</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Sean Bupara Jr.
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

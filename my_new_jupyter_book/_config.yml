@@ -1,0 +1,10 @@
+# _config.yml
+title: "Contents"
+author: "Sean Bupara Jr."
+description: "This book aims to provide a practical guide to machine learning for marketing professionals, leveraging Jupyter Notebook Xand Python to take publicly available data and demonstrate how to apply machine learning techniques in practice."
+root: .
+repository:
+  url: https://github.com/sbupara/ml-book
+  name: ml-book
+path_to_docs: ''
+path_to_book: content

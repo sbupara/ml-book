@@ -1,0 +1,1693 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>§1: Association Rule Analysis &#8212; Contents</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=5b4479735964841361fd" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=5b4479735964841361fd" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=5b4479735964841361fd" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd" />
+  <script src="../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=5b4479735964841361fd"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/section1_association-rule-analysis';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="§2: Clustering" href="section2_clustering.html" />
+    <link rel="prev" title="Python Recipes for Machine Learning in Business and Marketing" href="README.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="README.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Contents</p>
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="README.html">
+                    Python Recipes for Machine Learning in Business and Marketing
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Association Rule Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section2_clustering.html">Clustering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section3_numeric-prediction.html">Numeric Prediction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="section4_classification.html">Classification</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/content/section1_association-rule-analysis.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>§1: Association Rule Analysis</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose-and-motivation">Purpose and Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-1-pre-processing">Procedure (Step 1): Pre-Processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-2-generate-frequency-itemsets">Procedure (Step 2): Generate Frequency Itemsets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-4-generate-association-rules">Procedure (Step 4): Generate Association Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-discussion">Results &amp; Discussion</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="association-rule-analysis">
+<h1>§1: Association Rule Analysis<a class="headerlink" href="#association-rule-analysis" title="Permalink to this heading">#</a></h1>
+<section id="purpose-and-motivation">
+<h2>Purpose and Motivation<a class="headerlink" href="#purpose-and-motivation" title="Permalink to this heading">#</a></h2>
+<p>In our first section, we will showcase the use of association rule analysis in a marketing management context. We will employ a publicly available dataset of car insurance cold calls to uncover successful outcome associations based on customer marketing interactions. As a marketing manager, you may encounter situations where you have an unstructured dataset and aim to optimize your workforce strategy and increase sales based on previous successful executions. By using association rule analysis, you can gain valuable insights, such as the fact that customers tend to purchase two items simultaneously, suggesting that it may be advantageous to place those items in the same area to boost overall sales. Our use of an ideal dataset for association rule analysis will allow us to optimize marketing strategies based on data-driven insights. To begin, we will import two commonly used external libraries, numpy and pandas, which we will alias as np and pd, respectively, to simplify the rest of the code. Before performing the statistical procedures, we will first need to import and preprocess the data.</p>
+</section>
+<section id="data">
+<h2>Data<a class="headerlink" href="#data" title="Permalink to this heading">#</a></h2>
+<p>Source:	<a class="reference external" href="https://www.kaggle.com/kondla/carinsurance">https://www.kaggle.com/kondla/carinsurance</a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1">#Import libraries</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span> 
+
+<span class="c1">#Read contents of the csv file into a variable</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;carinsurance_train.csv&quot;</span><span class="p">)</span>
+
+<span class="c1">#Confirm data is as expected</span>
+<span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Id</th>
+      <th>Age</th>
+      <th>Job</th>
+      <th>Marital</th>
+      <th>Education</th>
+      <th>Default</th>
+      <th>Balance</th>
+      <th>HHInsurance</th>
+      <th>CarLoan</th>
+      <th>Communication</th>
+      <th>LastContactDay</th>
+      <th>LastContactMonth</th>
+      <th>NoOfContacts</th>
+      <th>DaysPassed</th>
+      <th>PrevAttempts</th>
+      <th>Outcome</th>
+      <th>CallStart</th>
+      <th>CallEnd</th>
+      <th>CarInsurance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>32</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>1218</td>
+      <td>1</td>
+      <td>0</td>
+      <td>telephone</td>
+      <td>28</td>
+      <td>jan</td>
+      <td>2</td>
+      <td>-1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>13:45:20</td>
+      <td>13:46:30</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>32</td>
+      <td>blue-collar</td>
+      <td>married</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>1156</td>
+      <td>1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>26</td>
+      <td>may</td>
+      <td>5</td>
+      <td>-1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>14:49:03</td>
+      <td>14:52:08</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>29</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>637</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>3</td>
+      <td>jun</td>
+      <td>1</td>
+      <td>119</td>
+      <td>1</td>
+      <td>failure</td>
+      <td>16:30:24</td>
+      <td>16:36:04</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>25</td>
+      <td>student</td>
+      <td>single</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>373</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>11</td>
+      <td>may</td>
+      <td>2</td>
+      <td>-1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>12:06:43</td>
+      <td>12:20:22</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>30</td>
+      <td>management</td>
+      <td>married</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>2694</td>
+      <td>0</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>3</td>
+      <td>jun</td>
+      <td>1</td>
+      <td>-1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>14:35:44</td>
+      <td>14:38:56</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 4000 entries, 0 to 3999
+Data columns (total 19 columns):
+ #   Column            Non-Null Count  Dtype 
+---  ------            --------------  ----- 
+ 0   Id                4000 non-null   int64 
+ 1   Age               4000 non-null   int64 
+ 2   Job               3981 non-null   object
+ 3   Marital           4000 non-null   object
+ 4   Education         3831 non-null   object
+ 5   Default           4000 non-null   int64 
+ 6   Balance           4000 non-null   int64 
+ 7   HHInsurance       4000 non-null   int64 
+ 8   CarLoan           4000 non-null   int64 
+ 9   Communication     3098 non-null   object
+ 10  LastContactDay    4000 non-null   int64 
+ 11  LastContactMonth  4000 non-null   object
+ 12  NoOfContacts      4000 non-null   int64 
+ 13  DaysPassed        4000 non-null   int64 
+ 14  PrevAttempts      4000 non-null   int64 
+ 15  Outcome           958 non-null    object
+ 16  CallStart         4000 non-null   object
+ 17  CallEnd           4000 non-null   object
+ 18  CarInsurance      4000 non-null   int64 
+dtypes: int64(11), object(8)
+memory usage: 593.9+ KB
+</pre></div>
+</div>
+</section>
+<section id="procedure-step-1-pre-processing">
+<h2>Procedure (Step 1): Pre-Processing<a class="headerlink" href="#procedure-step-1-pre-processing" title="Permalink to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Drop attributes that are numeric and will be difficult to discretize</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;Id&quot;</span><span class="p">,</span> <span class="s2">&quot;LastContactDay&quot;</span><span class="p">,</span> <span class="s2">&quot;LastContactMonth&quot;</span><span class="p">,</span> <span class="s2">&quot;CallStart&quot;</span><span class="p">,</span> <span class="s2">&quot;CallEnd&quot;</span><span class="p">,</span> <span class="s2">&quot;NoOfContacts&quot;</span><span class="p">,</span> <span class="s2">&quot;DaysPassed&quot;</span><span class="p">,</span> <span class="s2">&quot;PrevAttempts&quot;</span><span class="p">],</span> <span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Discretize the numeric values I want to keep</span>
+
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">],</span><span class="mi">3</span> <span class="p">)</span> 
+
+<span class="n">data</span><span class="p">[</span><span class="s1">&#39;Balance&#39;</span><span class="p">]</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Balance&#39;</span><span class="p">],</span><span class="mi">3</span> <span class="p">)</span>
+
+<span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Age</th>
+      <th>Job</th>
+      <th>Marital</th>
+      <th>Education</th>
+      <th>Default</th>
+      <th>Balance</th>
+      <th>HHInsurance</th>
+      <th>CarLoan</th>
+      <th>Communication</th>
+      <th>Outcome</th>
+      <th>CarInsurance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>telephone</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>(17.999, 34.0]</td>
+      <td>blue-collar</td>
+      <td>married</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(228.0, 1075.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>failure</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>(17.999, 34.0]</td>
+      <td>student</td>
+      <td>single</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>(228.0, 1075.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>NaN</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>married</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>0</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>NaN</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Age                 0
+Job                19
+Marital             0
+Education         169
+Default             0
+Balance             0
+HHInsurance         0
+CarLoan             0
+Communication     902
+Outcome          3042
+CarInsurance        0
+dtype: int64
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s1">&#39;unknown&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Age</th>
+      <th>Job</th>
+      <th>Marital</th>
+      <th>Education</th>
+      <th>Default</th>
+      <th>Balance</th>
+      <th>HHInsurance</th>
+      <th>CarLoan</th>
+      <th>Communication</th>
+      <th>Outcome</th>
+      <th>CarInsurance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>telephone</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>(17.999, 34.0]</td>
+      <td>blue-collar</td>
+      <td>married</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>unknown</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(228.0, 1075.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>failure</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>(17.999, 34.0]</td>
+      <td>student</td>
+      <td>single</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>(228.0, 1075.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>unknown</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>(17.999, 34.0]</td>
+      <td>management</td>
+      <td>married</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(1075.0, 98417.0]</td>
+      <td>0</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>3995</th>
+      <td>(17.999, 34.0]</td>
+      <td>technician</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(-3058.001, 228.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>failure</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3996</th>
+      <td>(45.0, 95.0]</td>
+      <td>admin.</td>
+      <td>divorced</td>
+      <td>secondary</td>
+      <td>0</td>
+      <td>(-3058.001, 228.0]</td>
+      <td>1</td>
+      <td>1</td>
+      <td>cellular</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3997</th>
+      <td>(17.999, 34.0]</td>
+      <td>admin.</td>
+      <td>single</td>
+      <td>secondary</td>
+      <td>0</td>
+      <td>(-3058.001, 228.0]</td>
+      <td>0</td>
+      <td>1</td>
+      <td>cellular</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3998</th>
+      <td>(34.0, 45.0]</td>
+      <td>entrepreneur</td>
+      <td>single</td>
+      <td>tertiary</td>
+      <td>0</td>
+      <td>(228.0, 1075.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>cellular</td>
+      <td>failure</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3999</th>
+      <td>(34.0, 45.0]</td>
+      <td>services</td>
+      <td>married</td>
+      <td>primary</td>
+      <td>0</td>
+      <td>(-3058.001, 228.0]</td>
+      <td>1</td>
+      <td>0</td>
+      <td>unknown</td>
+      <td>unknown</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p>4000 rows × 11 columns</p>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Age&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[(17.999, 34.0], (34.0, 45.0], (45.0, 95.0]]
+Categories (3, interval[float64]): [(17.999, 34.0] &lt; (34.0, 45.0] &lt; (45.0, 95.0]]
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Balance&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[(1075.0, 98417.0], (228.0, 1075.0], (-3058.001, 228.0]]
+Categories (3, interval[float64]): [(-3058.001, 228.0] &lt; (228.0, 1075.0] &lt; (1075.0, 98417.0]]
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;Buyers_Discrete.csv&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">file1</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;Buyers_Discrete.csv&#39;</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+
+<span class="n">transactions01</span> <span class="o">=</span> <span class="p">[]</span> 
+
+<span class="n">line</span><span class="o">=</span><span class="n">file1</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span> <span class="c1">#header</span>
+<span class="n">h</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1">#print(h)</span>
+<span class="n">no_columns</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+
+<span class="n">line</span><span class="o">=</span><span class="n">file1</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span> <span class="c1">#first line of data</span>
+
+<span class="k">while</span> <span class="n">line</span><span class="p">:</span>
+    <span class="n">values</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>         <span class="c1">#split by tab \t</span>
+    <span class="n">has_item</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">no_columns</span><span class="p">):</span>                     <span class="c1">#for each of columns</span>
+        <span class="n">item</span><span class="o">=</span><span class="n">h</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="s1">&#39;=&#39;</span><span class="o">+</span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>           
+        <span class="n">has_item</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">transactions01</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">has_item</span><span class="p">)</span>   
+    <span class="n">line</span><span class="o">=</span><span class="n">file1</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+
+<span class="n">file1</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">transactions01</span><span class="p">)</span>
+
+<span class="n">data</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inplace</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+<span class="n">data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;Buyers-Items.csv&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+<span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Age=(17.999, 34.0]</th>
+      <th>Job=management</th>
+      <th>Marital=single</th>
+      <th>Education=tertiary</th>
+      <th>Default=0</th>
+      <th>Balance=(1075.0, 98417.0]</th>
+      <th>HHInsurance=1</th>
+      <th>CarLoan=0</th>
+      <th>Communication=telephone</th>
+      <th>Outcome=</th>
+      <th>...</th>
+      <th>Default=1</th>
+      <th>Job=self-employed</th>
+      <th>Education=</th>
+      <th>Outcome=other</th>
+      <th>Job=retired</th>
+      <th>Outcome=success</th>
+      <th>Job=</th>
+      <th>Job=housemaid</th>
+      <th>Job=entrepreneur</th>
+      <th>Job=unemployed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>...</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 40 columns</p>
+</div>
+</section>
+<section id="procedure-step-2-generate-frequency-itemsets">
+<h2>Procedure (Step 2): Generate Frequency Itemsets<a class="headerlink" href="#procedure-step-2-generate-frequency-itemsets" title="Permalink to this heading">#</a></h2>
+<p>Generating frequency itemsets is a key step in association rule analysis. The statistical procedure involves identifying sets of items that occur together in a dataset with a frequency that exceeds a given threshold, known as the support threshold. Once frequent itemsets have been identified, association rule analysis can be used to explore the relationships between the items in the dataset.</p>
+<ul class="simple">
+<li><p>By FP-Growth</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">mlxtend.frequent_patterns</span> <span class="kn">import</span> <span class="n">fpgrowth</span>
+<span class="n">freq_itemsets</span> <span class="o">=</span> <span class="n">fpgrowth</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">min_support</span> <span class="o">=</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">use_colnames</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">freq_itemsets</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;Final_Buyers-Items.csv&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">freq_itemsets</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>support</th>
+      <th>itemsets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4359</th>
+      <td>0.05400</td>
+      <td>(Default=0, Job=retired, HHInsurance=0)</td>
+    </tr>
+    <tr>
+      <th>4360</th>
+      <td>0.05375</td>
+      <td>(Job=retired, HHInsurance=0, Age=(45.0, 95.0])</td>
+    </tr>
+    <tr>
+      <th>4361</th>
+      <td>0.05025</td>
+      <td>(Job=retired, HHInsurance=0, CarLoan=0)</td>
+    </tr>
+    <tr>
+      <th>4362</th>
+      <td>0.05325</td>
+      <td>(Default=0, Job=retired, HHInsurance=0, Age=(4...</td>
+    </tr>
+    <tr>
+      <th>4363</th>
+      <td>0.05025</td>
+      <td>(Default=0, Job=retired, HHInsurance=0, CarLoa...</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section id="procedure-step-4-generate-association-rules">
+<h2>Procedure (Step 4): Generate Association Rules<a class="headerlink" href="#procedure-step-4-generate-association-rules" title="Permalink to this heading">#</a></h2>
+<p>Association rules are generated by examining the co-occurrence of items within frequent itemsets and calculating measures of association, such as confidence and lift.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">mlxtend.frequent_patterns</span> <span class="kn">import</span> <span class="n">association_rules</span>
+<span class="n">rules</span> <span class="o">=</span> <span class="n">association_rules</span><span class="p">(</span><span class="n">freq_itemsets</span><span class="p">,</span> <span class="n">metric</span> <span class="o">=</span> <span class="s2">&quot;lift&quot;</span><span class="p">,</span> <span class="n">min_threshold</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">rules</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;Final_Buyers-Rules.csv&#39;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\t</span><span class="s1">&#39;</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">rules</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>antecedents</th>
+      <th>consequents</th>
+      <th>antecedent support</th>
+      <th>consequent support</th>
+      <th>support</th>
+      <th>confidence</th>
+      <th>lift</th>
+      <th>leverage</th>
+      <th>conviction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(Communication=cellular, Age=(17.999, 34.0])</td>
+      <td>(Marital=single)</td>
+      <td>0.25925</td>
+      <td>0.30325</td>
+      <td>0.15725</td>
+      <td>0.606557</td>
+      <td>2.000189</td>
+      <td>0.078632</td>
+      <td>1.770906</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>(Communication=cellular, Marital=single)</td>
+      <td>(Age=(17.999, 34.0])</td>
+      <td>0.22650</td>
+      <td>0.34100</td>
+      <td>0.15725</td>
+      <td>0.694260</td>
+      <td>2.035955</td>
+      <td>0.080013</td>
+      <td>2.155430</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>(Age=(17.999, 34.0])</td>
+      <td>(Communication=cellular, Marital=single)</td>
+      <td>0.34100</td>
+      <td>0.22650</td>
+      <td>0.15725</td>
+      <td>0.461144</td>
+      <td>2.035955</td>
+      <td>0.080013</td>
+      <td>1.435448</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>(Marital=single)</td>
+      <td>(Communication=cellular, Age=(17.999, 34.0])</td>
+      <td>0.30325</td>
+      <td>0.25925</td>
+      <td>0.15725</td>
+      <td>0.518549</td>
+      <td>2.000189</td>
+      <td>0.078632</td>
+      <td>1.538578</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>(Communication=cellular, Outcome=, Marital=sin...</td>
+      <td>(Age=(17.999, 34.0])</td>
+      <td>0.15000</td>
+      <td>0.34100</td>
+      <td>0.10500</td>
+      <td>0.700000</td>
+      <td>2.052786</td>
+      <td>0.053850</td>
+      <td>2.196667</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Filter association rules based on successful outcomes </span>
+
+<span class="n">rules_filtered</span><span class="o">=</span><span class="n">rules</span><span class="p">[</span><span class="n">rules</span><span class="p">[</span><span class="s1">&#39;consequents&#39;</span><span class="p">]</span><span class="o">==</span><span class="p">{</span><span class="s1">&#39;Outcome=success&#39;</span><span class="p">}]</span>     <span class="c1">#Can specify condition to filter rules</span>
+<span class="n">rules_filtered</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>antecedents</th>
+      <th>consequents</th>
+      <th>antecedent support</th>
+      <th>consequent support</th>
+      <th>support</th>
+      <th>confidence</th>
+      <th>lift</th>
+      <th>leverage</th>
+      <th>conviction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>3759</th>
+      <td>(CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.40100</td>
+      <td>0.0815</td>
+      <td>0.07275</td>
+      <td>0.181421</td>
+      <td>2.226030</td>
+      <td>0.040068</td>
+      <td>1.122067</td>
+    </tr>
+    <tr>
+      <th>3761</th>
+      <td>(Default=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.39750</td>
+      <td>0.0815</td>
+      <td>0.07275</td>
+      <td>0.183019</td>
+      <td>2.245630</td>
+      <td>0.040354</td>
+      <td>1.124261</td>
+    </tr>
+    <tr>
+      <th>3765</th>
+      <td>(CarLoan=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.36300</td>
+      <td>0.0815</td>
+      <td>0.07025</td>
+      <td>0.193526</td>
+      <td>2.374554</td>
+      <td>0.040666</td>
+      <td>1.138909</td>
+    </tr>
+    <tr>
+      <th>3769</th>
+      <td>(Communication=cellular, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.32825</td>
+      <td>0.0815</td>
+      <td>0.06600</td>
+      <td>0.201066</td>
+      <td>2.467071</td>
+      <td>0.039248</td>
+      <td>1.149657</td>
+    </tr>
+    <tr>
+      <th>3773</th>
+      <td>(Default=0, CarLoan=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.36100</td>
+      <td>0.0815</td>
+      <td>0.07025</td>
+      <td>0.194598</td>
+      <td>2.387710</td>
+      <td>0.040829</td>
+      <td>1.140425</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rules_filtered</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;lift&#39;</span><span class="p">,</span> <span class="n">ascending</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>.dataframe tbody tr th {
+    vertical-align: top;
+}
+
+.dataframe thead th {
+    text-align: right;
+}
+</pre></div>
+</div>
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>antecedents</th>
+      <th>consequents</th>
+      <th>antecedent support</th>
+      <th>consequent support</th>
+      <th>support</th>
+      <th>confidence</th>
+      <th>lift</th>
+      <th>leverage</th>
+      <th>conviction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>3856</th>
+      <td>(Default=0, Communication=cellular, HHInsuranc...</td>
+      <td>(Outcome=success)</td>
+      <td>0.21375</td>
+      <td>0.0815</td>
+      <td>0.05000</td>
+      <td>0.233918</td>
+      <td>2.870161</td>
+      <td>0.032579</td>
+      <td>1.198958</td>
+    </tr>
+    <tr>
+      <th>3849</th>
+      <td>(Communication=cellular, HHInsurance=0, CarIns...</td>
+      <td>(Outcome=success)</td>
+      <td>0.21500</td>
+      <td>0.0815</td>
+      <td>0.05000</td>
+      <td>0.232558</td>
+      <td>2.853474</td>
+      <td>0.032478</td>
+      <td>1.196833</td>
+    </tr>
+    <tr>
+      <th>3832</th>
+      <td>(Default=0, HHInsurance=0, CarLoan=0, CarInsur...</td>
+      <td>(Outcome=success)</td>
+      <td>0.23725</td>
+      <td>0.0815</td>
+      <td>0.05475</td>
+      <td>0.230769</td>
+      <td>2.831524</td>
+      <td>0.035414</td>
+      <td>1.194050</td>
+    </tr>
+    <tr>
+      <th>3825</th>
+      <td>(HHInsurance=0, CarLoan=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.23850</td>
+      <td>0.0815</td>
+      <td>0.05475</td>
+      <td>0.229560</td>
+      <td>2.816684</td>
+      <td>0.035312</td>
+      <td>1.192176</td>
+    </tr>
+    <tr>
+      <th>3817</th>
+      <td>(Default=0, HHInsurance=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.25150</td>
+      <td>0.0815</td>
+      <td>0.05600</td>
+      <td>0.222664</td>
+      <td>2.732074</td>
+      <td>0.035503</td>
+      <td>1.181600</td>
+    </tr>
+    <tr>
+      <th>3813</th>
+      <td>(HHInsurance=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.25325</td>
+      <td>0.0815</td>
+      <td>0.05600</td>
+      <td>0.221125</td>
+      <td>2.713195</td>
+      <td>0.035360</td>
+      <td>1.179266</td>
+    </tr>
+    <tr>
+      <th>3796</th>
+      <td>(Default=0, Communication=cellular, CarLoan=0,...</td>
+      <td>(Outcome=success)</td>
+      <td>0.29700</td>
+      <td>0.0815</td>
+      <td>0.06400</td>
+      <td>0.215488</td>
+      <td>2.644027</td>
+      <td>0.039794</td>
+      <td>1.170792</td>
+    </tr>
+    <tr>
+      <th>3789</th>
+      <td>(Communication=cellular, CarLoan=0, CarInsuran...</td>
+      <td>(Outcome=success)</td>
+      <td>0.29850</td>
+      <td>0.0815</td>
+      <td>0.06400</td>
+      <td>0.214405</td>
+      <td>2.630741</td>
+      <td>0.039672</td>
+      <td>1.169178</td>
+    </tr>
+    <tr>
+      <th>3781</th>
+      <td>(Default=0, Communication=cellular, CarInsuran...</td>
+      <td>(Outcome=success)</td>
+      <td>0.32525</td>
+      <td>0.0815</td>
+      <td>0.06600</td>
+      <td>0.202921</td>
+      <td>2.489826</td>
+      <td>0.039492</td>
+      <td>1.152332</td>
+    </tr>
+    <tr>
+      <th>3769</th>
+      <td>(Communication=cellular, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.32825</td>
+      <td>0.0815</td>
+      <td>0.06600</td>
+      <td>0.201066</td>
+      <td>2.467071</td>
+      <td>0.039248</td>
+      <td>1.149657</td>
+    </tr>
+    <tr>
+      <th>3773</th>
+      <td>(Default=0, CarLoan=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.36100</td>
+      <td>0.0815</td>
+      <td>0.07025</td>
+      <td>0.194598</td>
+      <td>2.387710</td>
+      <td>0.040829</td>
+      <td>1.140425</td>
+    </tr>
+    <tr>
+      <th>3765</th>
+      <td>(CarLoan=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.36300</td>
+      <td>0.0815</td>
+      <td>0.07025</td>
+      <td>0.193526</td>
+      <td>2.374554</td>
+      <td>0.040666</td>
+      <td>1.138909</td>
+    </tr>
+    <tr>
+      <th>3761</th>
+      <td>(Default=0, CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.39750</td>
+      <td>0.0815</td>
+      <td>0.07275</td>
+      <td>0.183019</td>
+      <td>2.245630</td>
+      <td>0.040354</td>
+      <td>1.124261</td>
+    </tr>
+    <tr>
+      <th>3759</th>
+      <td>(CarInsurance=1)</td>
+      <td>(Outcome=success)</td>
+      <td>0.40100</td>
+      <td>0.0815</td>
+      <td>0.07275</td>
+      <td>0.181421</td>
+      <td>2.226030</td>
+      <td>0.040068</td>
+      <td>1.122067</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section id="results-discussion">
+<h2>Results &amp; Discussion<a class="headerlink" href="#results-discussion" title="Permalink to this heading">#</a></h2>
+<p>Association rule analysis has played a crucial role in discovering the rules that increase a bank customer’s likelihood of purchasing insurance, resulting in a potential marketing performance improvement ranging from approximately 120%-180% increase in success rate. Most of the rules identified by association rule analysis suggest that customers who buy insurance are existing insurance subscribers, highlighting the importance of customer loyalty. Moreover, the overall trend observed through association rule analysis is that potential customers tend to possess attributes reflecting “responsible” decision-making, such as having car and home owners insurance, and not having a car loan or credit in default. Importantly, association rule analysis has shown that cellular marketing tends to be the most successful method of reaching out to such potential customers.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./content"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="README.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Python Recipes for Machine Learning in Business and Marketing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="section2_clustering.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">§2: Clustering</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose-and-motivation">Purpose and Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-1-pre-processing">Procedure (Step 1): Pre-Processing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-2-generate-frequency-itemsets">Procedure (Step 2): Generate Frequency Itemsets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#procedure-step-4-generate-association-rules">Procedure (Step 4): Generate Association Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-discussion">Results &amp; Discussion</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Sean Bupara Jr.
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=5b4479735964841361fd"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=5b4479735964841361fd"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
